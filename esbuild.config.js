@@ -16,17 +16,15 @@ function htmlPlugin() {
 
         const files = fs.readdirSync(outdir);
         const cssFiles = files.filter((f) => f.endsWith(".css"));
-        const jsFiles = files.filter((f) => f.endsWith(".js"));
+        const mainJS = files.find((f) => f === "main.js");
 
         cssFiles.forEach((cssFile) => {
           const cssLink = `<link rel="stylesheet" href="/${cssFile}">`;
           html = html.replace("</head>", `  ${cssLink}\n  </head>`);
         });
 
-        jsFiles.forEach((jsFile) => {
-          const scriptTag = `<script type="module" src="/${jsFile}"></script>`;
-          html = html.replace("</body>", `  ${scriptTag}\n  </body>`);
-        });
+        const scriptTag = `<script type="module" src="/${mainJS}"></script>`;
+        html = html.replace("</body>", `  ${scriptTag}\n  </body>`);
 
         html = html.replace(
           /<script type="module" src="\/src\/main\.tsx"><\/script>/g,
